@@ -49,6 +49,21 @@ module "detector_feature_runtime_monitoring" {
   ]
 }
 
+module "detector_feature_rds_login_events" {
+  source = "../../modules/detector_feature//"
+
+  detector_id = module.detector.guardduty_id
+  name        = "RDS_LOGIN_EVENTS"
+  status      = "ENABLED"
+
+  additional_configuration = [
+    {
+      name   = "RDS_DATA_RISK"
+      status = "ENABLED"
+    },
+  ]
+}
+
 module "organization_admin_account" {
   source = "../../modules/organization_admin_account//"
 
@@ -95,6 +110,23 @@ module "organization_configuration_feature_runtime_monitoring" {
     {
       name        = "EC2_AGENT_MANAGEMENT"
       auto_enable = "NONE"
+    },
+  ]
+
+  depends_on = [module.organization_configuration]
+}
+
+module "organization_configuration_feature_rds_login_events" {
+  source = "../../modules/organization_configuration_feature//"
+
+  detector_id = module.detector.guardduty_id
+  name        = "RDS_LOGIN_EVENTS"
+  auto_enable = "ALL"
+
+  additional_configuration = [
+    {
+      name        = "RDS_DATA_RISK"
+      auto_enable = "ALL"
     },
   ]
 

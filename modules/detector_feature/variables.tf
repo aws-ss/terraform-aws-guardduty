@@ -40,7 +40,7 @@ variable "status" {
 }
 
 variable "additional_configuration" {
-  description = "(Optional) Additional feature configuration blocks for features EKS_RUNTIME_MONITORING or RUNTIME_MONITORING. name: EKS_ADDON_MANAGEMENT, ECS_FARGATE_AGENT_MANAGEMENT, EC2_AGENT_MANAGEMENT. status: ENABLED, DISABLED."
+  description = "(Optional) Additional feature configuration blocks for features EKS_RUNTIME_MONITORING, RUNTIME_MONITORING or RDS_LOGIN_EVENTS. name: EKS_ADDON_MANAGEMENT (EKS_RUNTIME_MONITORING or RUNTIME_MONITORING), ECS_FARGATE_AGENT_MANAGEMENT (RUNTIME_MONITORING only), EC2_AGENT_MANAGEMENT (RUNTIME_MONITORING only), RDS_DATA_RISK (RDS_LOGIN_EVENTS only). status: ENABLED, DISABLED."
   type = list(object({
     name   = string
     status = string
@@ -48,8 +48,8 @@ variable "additional_configuration" {
   default = []
 
   validation {
-    condition     = alltrue([for c in var.additional_configuration : contains(["EKS_ADDON_MANAGEMENT", "ECS_FARGATE_AGENT_MANAGEMENT", "EC2_AGENT_MANAGEMENT"], c.name)])
-    error_message = "additional_configuration name must be one of EKS_ADDON_MANAGEMENT, ECS_FARGATE_AGENT_MANAGEMENT, EC2_AGENT_MANAGEMENT."
+    condition     = alltrue([for c in var.additional_configuration : contains(["EKS_ADDON_MANAGEMENT", "ECS_FARGATE_AGENT_MANAGEMENT", "EC2_AGENT_MANAGEMENT", "RDS_DATA_RISK"], c.name)])
+    error_message = "additional_configuration name must be one of EKS_ADDON_MANAGEMENT, ECS_FARGATE_AGENT_MANAGEMENT, EC2_AGENT_MANAGEMENT, RDS_DATA_RISK."
   }
 
   validation {

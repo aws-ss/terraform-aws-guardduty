@@ -49,6 +49,21 @@ module "detector_feature_runtime_monitoring" {
   ]
 }
 
+module "detector_feature_rds_login_events" {
+  source = "../../modules/detector_feature//"
+
+  detector_id = module.detector.guardduty_id
+  name        = "RDS_LOGIN_EVENTS"
+  status      = "ENABLED"
+
+  additional_configuration = [
+    {
+      name   = "RDS_DATA_RISK"
+      status = "ENABLED"
+    }
+  ]
+}
+
 module "filter_archive_low_severity" {
   source = "../../modules/filter//"
 
