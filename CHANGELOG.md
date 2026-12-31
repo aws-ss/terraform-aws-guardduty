@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.4.0](https://github.com/aws-ss/terraform-aws-guardduty/compare/v4.3.0...v4.4.0) (2026-12-31)
+
+
+### Features
+
+* Add `RDS_DATA_RISK` support to feature submodules ([31d26b1](https://github.com/aws-ss/terraform-aws-guardduty/commit/31d26b1d7945839b02617e26d252fc26ddc0fb36))
+
 ## [4.3.0](https://github.com/aws-ss/terraform-aws-guardduty/compare/v4.2.0...v4.3.0) (2026-11-24)
 
 
